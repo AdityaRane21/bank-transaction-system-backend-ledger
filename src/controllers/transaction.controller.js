@@ -32,6 +32,12 @@ async function createTransaction(req, res) {
         })
     }
 
+    if (!mongoose.Types.ObjectId.isValid(fromAccount) || !mongoose.Types.ObjectId.isValid(toAccount)) {
+        return res.status(400).json({
+            message: "fromAccount and toAccount must be valid account ids"
+        })
+    }
+
     const fromUserAccount = await accountModel.findOne({
         _id: fromAccount,
     })
@@ -173,6 +179,12 @@ async function createInitialFundsTransaction(req, res) {
     if (!toAccount || !amount || !idempotencyKey) {
         return res.status(400).json({
             message: "toAccount, amount and idempotencyKey are required"
+        })
+    }
+
+    if (!mongoose.Types.ObjectId.isValid(toAccount)) {
+        return res.status(400).json({
+            message: "toAccount must be a valid account id"
         })
     }
 
